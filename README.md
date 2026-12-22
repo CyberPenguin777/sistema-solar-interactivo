@@ -1,6 +1,6 @@
 # Sistema solar interactivo
 
-La cámara reconoce los movimientos de la mano con MediaPipe Hands. El visitante puede mover los planetas mediante gestos o elegir el modo táctil y arrastrarlos por la pantalla.
+El juego consiste en ordenar los planetas según su distancia al Sol. MediaPipe Hands reconoce la posición de la mano frente a la cámara. El visitante puede mover los planetas mediante gestos o elegir el modo táctil y arrastrarlos por la pantalla.
 
 ## Recorrido local
 
