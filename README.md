@@ -2,6 +2,10 @@
 
 El juego consiste en ordenar los planetas según su distancia al Sol. MediaPipe Hands reconoce la posición de la mano frente a la cámara. El visitante puede mover los planetas mediante gestos o elegir el modo táctil y arrastrarlos por la pantalla.
 
+[Abrir el juego](https://cyberpenguin777.github.io/sistema-solar-interactivo/)
+
+[![Tablero del modo táctil para ordenar los planetas](capturas/vista.png)](https://cyberpenguin777.github.io/sistema-solar-interactivo/)
+
 ## Recorrido local
 
 ```bash
