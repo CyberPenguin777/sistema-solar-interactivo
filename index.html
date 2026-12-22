@@ -253,7 +253,7 @@
         <div class="container">
             <!-- Card 1: Touch -->
             <div class="card" onclick="location.href='drag.html'">
-                <div class="icon">👆</div>
+
                 <h2>Modo táctil</h2>
                 <p>Arrastra los planetas con tu dedo o mouse para ordenarlos.</p>
                 <p><small style="color: #4ade80;">Ideal para teléfonos</small></p>
@@ -261,7 +261,7 @@
 
             <!-- Card 2: Camera -->
             <div class="card" onclick="checkCameraSupport()">
-                <div class="icon">📷</div>
+
                 <h2>Modo cámara</h2>
                 <p>Usa tus manos frente a la cámara web para mover los planetas.</p>
                 <p><small style="color: #f472b6;">Ideal para PC</small></p>
@@ -269,7 +269,7 @@
 
             <!-- Card 3: VR -->
             <div class="card" onclick="location.href='vr.html'">
-                <div class="icon">🥽</div>
+
                 <h2>Modo VR</h2>
                 <p>Usa tu visor VR y gestos con la cámara trasera para jugar.</p>
                 <p><small style="color: #60a5fa;">Especial para visores</small></p>
@@ -284,7 +284,7 @@
 
         <footer style="margin-top: auto; padding: 20px; text-align: center; width: 100%;">
             <div>
-                <p style="margin: 0; font-size: 1rem; color: rgba(255,255,255,0.7);">Pedro Cauich 🐧 &copy;</p>
+                <p style="margin: 0; font-size: 1rem; color: rgba(255,255,255,0.7);">Pedro Cauich &copy;</p>
                 <div style="margin-top: 10px; font-size: 1.5rem;">
                     <a href="https://www.instagram.com/pedro_cauichpat/" target="_blank"
                         style="color: white; margin: 0 10px; transition: color 0.3s;"
@@ -311,7 +311,7 @@
 
                 if (isMobile) {
                     // Mensaje de advertencia que permite continuar
-                    const proceeding = confirm("⚠️ ¡Atención!\n\nEste modo funciona mediante la cámara y requiere buen rendimiento.\n\nEstá optimizado para COMPUTADORAS.\n\n¿Deseas intentar abrirlo de todas formas?");
+                    const proceeding = confirm("¡Atención!\n\nEste modo funciona mediante la cámara y requiere buen rendimiento.\n\nEstá optimizado para COMPUTADORAS.\n\n¿Deseas intentar abrirlo de todas formas?");
                     if (proceeding) {
                         location.href = 'camera.html';
                     }

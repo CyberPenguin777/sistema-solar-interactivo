@@ -272,7 +272,7 @@ function drawScene(eye) {
     if (HAND_DETECTED) {
         canvasCtx.fillStyle = IS_PINCHING ? "#00ff00" : "white";
         canvasCtx.font = "bold 12px Arial";
-        canvasCtx.fillText(IS_PINCHING ? "✊ AGARRANDO" : "✋ MANO", 20, vh - 20);
+        canvasCtx.fillText(IS_PINCHING ? "AGARRANDO" : "MANO", 20, vh - 20);
     }
     
     // Línea de separación (Vertical suave)
