@@ -19,4 +19,6 @@ python3 server.py
 
 Abre [el menú](http://localhost:8000) y elige un modo. La cámara requiere permiso del navegador. Para probar la interacción sin concederlo, abre [el modo táctil](http://localhost:8000/static/drag.html).
 
-[Manual de uso](https://cyberpenguin777.github.io/sistema-solar-interactivo/manual.html) · [Pedro Cauich](https://github.com/CyberPenguin777)
+[Manual de uso](https://cyberpenguin777.github.io/sistema-solar-interactivo/manual.html)
+
+[Pedro Cauich](https://github.com/CyberPenguin777)
