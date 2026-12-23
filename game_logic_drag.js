@@ -2,20 +2,11 @@
 const canvasElement = document.getElementById('canvas-overlay');
 const canvasCtx = canvasElement.getContext('2d');
 
-// Inyectar librería de confeti dinámicamente
-if (!document.getElementById('confetti-script')) {
-    const script = document.createElement('script');
-    script.id = 'confetti-script';
-    script.src = "https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js";
-    document.body.appendChild(script);
-}
-
 // Variables de Juego Globales
 let planets = [];
 let zones = [];
 let invBox = {}, sysBox = {};
 let isGameWon = false;
-let rocketX = 0, rocketY = 0, rocketAngle = 0;
 let asteroidParticles = [];
 let isPCGlobal = false;
 let isFullscreen = false;
@@ -41,10 +32,6 @@ function toggleFullscreen() {
         }
     }
 }
-
-// Solución Imagen Cohete
-const rocketImg = new Image();
-rocketImg.src = "https://cdn-icons-png.flaticon.com/512/1356/1356479.png";
 
 const solarSystemData = [
     { id: "sol", name: "Sol", color: "#FFD700", r: 60, type: "star", src: "Assets/Sol.svg" },
@@ -277,22 +264,20 @@ function handleStart(e) {
         return;
     }
 
-    // 2. ¿Tocamos un planeta?
-    for (let i = planets.length - 1; i >= 0; i--) {
-        const p = planets[i];
-        if (p.isLocked) continue;
-        if (isInside(pos.x, pos.y, p)) {
-            if (e.type === 'touchstart') e.preventDefault(); // Ahora sí prevenimos para evitar scroll
-            selectedPlanet = p;
-            selectedPlanet.isDragging = true;
-            dragOffset.x = pos.x - p.x;
-            dragOffset.y = pos.y - p.y;
-            // Traer al frente
-            planets.splice(i, 1);
-            planets.push(p);
-            return;
-        }
-    }
+    // Los anillos de Saturno pueden alcanzar la pieza vecina.
+    const distance = piece => getDistance(pos.x, pos.y, piece.x, piece.y);
+    const piece = planets
+        .filter(p => !p.isLocked && isInside(pos.x, pos.y, p))
+        .sort((a, b) => distance(a) - distance(b))[0];
+    if (!piece) return;
+
+    if (e.type === 'touchstart') e.preventDefault();
+    selectedPlanet = piece;
+    piece.isDragging = true;
+    dragOffset.x = pos.x - piece.x;
+    dragOffset.y = pos.y - piece.y;
+    planets.splice(planets.indexOf(piece), 1);
+    planets.push(piece);
 }
 
 function handleMove(e) {
@@ -362,49 +347,10 @@ function checkDrop(planet) {
 
 function triggerWin() {
     isGameWon = true;
-
-    // Configurar trayectoria: Esquina inferior izquierda -> Superior derecha
-    rocketX = 0;
-    rocketY = window.innerHeight;
-
-    const targetX = window.innerWidth;
-    const targetY = 0;
-
-    const dx = targetX - rocketX;
-    const dy = targetY - rocketY;
-
-    rocketAngle = Math.atan2(dy, dx);
-    if (Math.abs(rocketAngle) < 0.1) rocketAngle = -0.785;
-
-    // Lanzar confeti (usando librería global window.confetti si existe)
-    if (window.confetti) {
-        const duration = 3000;
-        const end = Date.now() + duration;
-
-        (function frame() {
-            confetti({
-                particleCount: 5,
-                angle: 60,
-                spread: 55,
-                origin: { x: 0 }
-            });
-            confetti({
-                particleCount: 5,
-                angle: 120,
-                spread: 55,
-                origin: { x: 1 }
-            });
-
-            if (Date.now() < end) {
-                requestAnimationFrame(frame);
-            }
-        }());
-    }
 }
 
 function resetGame() {
     isGameWon = false;
-    rocketY = 0;
     initGameElements();
 }
 
@@ -414,7 +360,7 @@ function drawGameElements() {
 
     // BOTONES SUPERIORES (PC y Móvil)
     // VOLVER
-    canvasCtx.fillStyle = "rgba(255, 68, 68, 0.8)";
+    canvasCtx.fillStyle = "#322e51";
     canvasCtx.beginPath();
     canvasCtx.arc(backBtn.x + 25, backBtn.y + 25, 25, 0, Math.PI * 2);
     canvasCtx.fill();
@@ -430,8 +376,8 @@ function drawGameElements() {
     canvasCtx.closePath();
     canvasCtx.fill();
 
-    // REINICIAR
-    canvasCtx.fillStyle = "rgba(68, 68, 255, 0.8)";
+    // Reiniciar
+    canvasCtx.fillStyle = "#322e51";
     canvasCtx.beginPath();
     canvasCtx.arc(restartBtn.x + 25, restartBtn.y + 25, 25, 0, Math.PI * 2);
     canvasCtx.fill();
@@ -445,7 +391,7 @@ function drawGameElements() {
 
     // BOTÓN PANTALLA COMPLETA - SOLO MÓVIL (Esquina inferior derecha)
     if (!isPCGlobal) {
-        canvasCtx.fillStyle = "rgba(255, 165, 0, 0.8)";
+        canvasCtx.fillStyle = "#322e51";
         canvasCtx.beginPath();
         canvasCtx.arc(fsBtn.x + 25, fsBtn.y + 25, 25, 0, Math.PI * 2);
         canvasCtx.fill();
@@ -476,13 +422,6 @@ function drawGameElements() {
         canvasCtx.stroke();
     }
 
-    // Texto Instrucción (Se moverá al final para que no quede debajo de los planetas)
-
-    // Caja Inventario (Borde sutil)
-    canvasCtx.strokeStyle = "rgba(0, 255, 255, 0.2)";
-    canvasCtx.setLineDash([5, 5]);
-    canvasCtx.strokeRect(invBox.x, invBox.y, invBox.w, invBox.h);
-    canvasCtx.setLineDash([]);
     canvasCtx.restore();
 
     // DIBUJAR ZONAS (Fantasmas)
@@ -569,7 +508,6 @@ function drawGameElements() {
     planets.forEach(planet => {
         canvasCtx.save();
         if (planet === selectedPlanet) {
-            canvasCtx.shadowColor = "cyan"; canvasCtx.shadowBlur = 20;
             canvasCtx.translate(planet.x, planet.y);
             canvasCtx.scale(1.2, 1.2);
             canvasCtx.translate(-planet.x, -planet.y);
@@ -598,43 +536,23 @@ function drawGameElements() {
         canvasCtx.save();
         canvasCtx.fillStyle = "rgba(0, 0, 0, 0.85)";
         canvasCtx.fillRect(0, 0, canvasElement.width, canvasElement.height);
-        canvasCtx.fillStyle = "#FFD700";
-        canvasCtx.font = "bold 50px Arial";
-        canvasCtx.textAlign = "center";
-        canvasCtx.shadowColor = "orange";
-        canvasCtx.shadowBlur = 20;
-        canvasCtx.fillText("¡CUIDADO ALIENÍGENA!", canvasElement.width / 2, canvasElement.height / 2 - 60);
         canvasCtx.fillStyle = "white";
-        canvasCtx.font = "24px Arial";
-        canvasCtx.shadowBlur = 0;
-        canvasCtx.fillText("Has armado el Sistema Solar", canvasElement.width / 2, canvasElement.height / 2);
-        canvasCtx.fillStyle = "#aaa";
-        canvasCtx.font = "italic 20px Arial";
-        canvasCtx.fillText("Haz clic en cualquier parte para volver", canvasElement.width / 2, canvasElement.height / 2 + 40);
-
-        if (rocketImg.complete || rocketImg.naturalWidth > 0) {
-            if (Math.abs(rocketAngle) < 0.01) rocketAngle = Math.atan2(-canvasElement.height, canvasElement.width);
-            const speed = 25;
-            rocketX += Math.cos(rocketAngle) * speed;
-            rocketY += Math.sin(rocketAngle) * speed;
-            canvasCtx.save();
-            canvasCtx.translate(rocketX, rocketY);
-            canvasCtx.rotate(rocketAngle + Math.PI / 4);
-            canvasCtx.drawImage(rocketImg, -50, -50, 100, 100);
-            canvasCtx.restore();
-        }
+        canvasCtx.textAlign = "center";
+        canvasCtx.font = "bold 36px Arial";
+        canvasCtx.fillText("Sistema solar completo", canvasElement.width / 2, canvasElement.height / 2, canvasElement.width - 40);
+        canvasCtx.font = "20px Arial";
+        canvasCtx.fillText("Toca el tablero para jugar de nuevo", canvasElement.width / 2, canvasElement.height / 2 + 42, canvasElement.width - 40);
         canvasCtx.restore();
     }
 
+    if (isGameWon) return;
     // DIBUJAR TEXTO INSTRUCCIÓN AL FINAL (Para que esté por encima de todo)
     canvasCtx.save();
     canvasCtx.fillStyle = "white";
     canvasCtx.font = isPCGlobal ? "bold 22px Arial" : "bold 16px Arial";
     canvasCtx.textAlign = "center";
-    canvasCtx.shadowColor = "black";
-    canvasCtx.shadowBlur = 4;
     // Subirlo un poco más en PC, dejar en 30 para móvil
-    canvasCtx.fillText("Arrastra los planetas a su posición", canvasElement.width / 2, isPCGlobal ? 35 : 30);
+    canvasCtx.fillText("Arrastra cada pieza a su lugar", canvasElement.width / 2, isPCGlobal ? 28 : 18, canvasElement.width - 150);
     canvasCtx.restore();
 }
 

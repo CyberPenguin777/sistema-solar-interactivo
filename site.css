@@ -1,0 +1,38 @@
+body {
+    margin: auto;
+    padding: 2rem 6vw;
+    max-width: 44rem;
+    background: #0f0c29;
+    color: #faf9ff;
+    font: 1.08rem/1.6 system-ui, sans-serif;
+}
+a { color: #c4b5fd; text-underline-offset: .22em }
+a:hover { color: white }
+a:focus-visible { outline: 2px solid white; outline-offset: 5px }
+h1, h2 { line-height: 1.1; letter-spacing: -.035em; margin: 1.2em 0 .5em }
+p, footer, small { color: #ccc9df }
+footer { padding: 1.4rem 0; border-top: 1px solid #47435d; margin-top: 3rem; font-size: .95rem }
+footer a, nav a { display: inline-block; margin-right: 1.25rem }
+.home { max-width: 70rem; min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column }
+.home main { display: grid; grid-template-columns: 1fr 1fr; align-items: center; margin: auto 0 }
+.home img { width: 100%; grid-area: 1 / 2 }
+.home h1 { font-size: clamp(3rem, 5.6vw, 5rem); line-height: 1; margin: .5em 0 .35em }
+.home footer { margin-top: 2rem }
+.modes { margin: 2rem 0 1.4rem; border-bottom: 1px solid #47435d }
+.modes a { display: block; padding: 1rem 2rem 1rem 0; border-top: 1px solid #47435d; text-decoration: none; font-size: 1.25rem; font-weight: 600; position: relative }
+.modes a::after { content: "→"; position: absolute; right: .4rem; top: 30% }
+small { display: block; font-size: 1rem; font-weight: 400 }
+@media (max-width: 760px) {
+    .home main { display: block }
+    .home img { display: block; width: min(60vw, 15rem); margin: -2rem auto }
+    .home h1 { font-size: 2.6rem }
+}
+.game { padding: 0; max-width: none; overflow: hidden; touch-action: none }
+video, canvas, .notice { position: fixed; inset: 0; width: 100%; height: 100% }
+video { object-fit: cover; opacity: .5; transform: scaleX(-1) }
+#status-text { position: fixed; bottom: .4rem; width: 100%; text-align: center; pointer-events: none }
+.notice { display: none; text-align: center; background: #0f0c29; align-content: center }
+.notice.open { display: block }
+@media (orientation: portrait) and (max-width: 1024px) {
+    #orientation-warning { display: block }
+}

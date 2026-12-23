@@ -7,32 +7,17 @@ const statusText = document.getElementById('status-text');
 // DETECCIÓN DE MÓVIL
 const IS_MOBILE = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 
-// Inyectar librería de confeti dinámicamente
-if (!document.getElementById('confetti-script')) {
-    const script = document.createElement('script');
-    script.id = 'confetti-script';
-    script.src = "https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js";
-    document.body.appendChild(script);
-}
-
 // --- ESTADO DEL JUEGO ---
 let HAND_DETECTED = false;
 let IS_PINCHING = false;
 let PINCH_THRESHOLD = 0.05;
 let isGameWon = false;
-let rocketY = 0; // Animación cohete
-let rocketX = 0; // Animación cohete X
-let rocketAngle = 0; // Ángulo de trayectoria
 
 // Definición de las cajas delimitadoras
 let invBox = { x: 0, y: 0, w: 0, h: 0 };
 let sysBox = { x: 0, y: 0, w: 0, h: 0 };
 let backBtn = { x: 0, y: 0, w: 120, h: 40 };
 let restartBtn = { x: 0, y: 0, w: 150, h: 40 };
-
-// Cohete
-const rocketImg = new Image();
-rocketImg.src = "https://cdn-icons-png.flaticon.com/512/1356/1356479.png";
 
 // --- DEFINICIÓN DEL SISTEMA SOLAR ---
 const solarSystemData = [
@@ -86,7 +71,7 @@ function initGameElements() {
     backBtn.x = width / 2 - backBtn.w / 2;
     backBtn.y = height * 0.02;
 
-    // BOTÓN REINICIAR (Debajo de la caja de inventario)
+    // BOTÓN Reiniciar (Debajo de la caja de inventario)
     restartBtn.x = width / 2 - restartBtn.w / 2;
     restartBtn.y = invBox.y + invBox.h + (height * 0.02); // 2% del alto de separación
 
@@ -242,58 +227,14 @@ function checkDrop(planet) {
 
 function triggerWin() {
     isGameWon = true;
-
-    // Configurar trayectoria: Esquina inferior izquierda -> Superior derecha
-    rocketX = 0;
-    rocketY = window.innerHeight;
-
-    const targetX = window.innerWidth;
-    const targetY = 0;
-
-    const dx = targetX - rocketX;
-    const dy = targetY - rocketY;
-
-    rocketAngle = Math.atan2(dy, dx);
-    if (Math.abs(rocketAngle) < 0.1) rocketAngle = -0.785;
-
-    // Lanzar confeti (si la librería está cargada)
-    if (window.confetti) {
-        const duration = 3000;
-        const end = Date.now() + duration;
-
-        (function frame() {
-            confetti({
-                particleCount: 5,
-                angle: 60,
-                spread: 55,
-                origin: { x: 0 }
-            });
-            confetti({
-                particleCount: 5,
-                angle: 120,
-                spread: 55,
-                origin: { x: 1 }
-            });
-
-            if (Date.now() < end) {
-                requestAnimationFrame(frame);
-            }
-        }());
-    }
 }
 
 function resetGame() {
     isGameWon = false;
-    rocketY = 0;
     initGameElements();
 }
 
 function onResults(results) {
-    if (IS_MOBILE) {
-        drawGameElements();
-        return;
-    }
-
     canvasCtx.save();
     canvasCtx.clearRect(0, 0, canvasElement.width, canvasElement.height);
 
@@ -324,11 +265,11 @@ function onResults(results) {
         drawGameElements();
         drawCursor(cursorX, cursorY, IS_PINCHING);
 
-        statusText.innerText = IS_PINCHING ? "AGARRANDO" : "Mano detectada";
+        statusText.innerText = planets.some(p => p.isDragging) ? "Pieza sujeta" : "Mano detectada";
     } else {
         HAND_DETECTED = false;
         drawGameElements();
-        statusText.innerText = "Esperando mano...";
+        statusText.innerText = "Coloca la mano frente a la cámara";
     }
 
     canvasCtx.restore();
@@ -362,40 +303,9 @@ function updateGameLogic(cursorX, cursorY, isPinching) {
 function drawGameElements() {
     canvasCtx.save();
 
-    if (IS_MOBILE) {
-        // PANTALLA DE AVISO PARA MÓVILES
-        canvasCtx.fillStyle = "black";
-        canvasCtx.fillRect(0, 0, canvasElement.width, canvasElement.height);
-
-        canvasCtx.fillStyle = "white";
-        canvasCtx.font = "bold 20px Arial";
-        canvasCtx.textAlign = "center";
-        canvasCtx.fillText("Este modo está optimizado", canvasElement.width / 2, canvasElement.height / 2 - 20);
-        canvasCtx.fillText("exclusivamente para PC", canvasElement.width / 2, canvasElement.height / 2 + 20);
-
-        // Dibujar botón volver (Reutilizamos la posición y estilo)
-        canvasCtx.fillStyle = "#ff4444";
-        canvasCtx.beginPath();
-        canvasCtx.roundRect(backBtn.x, backBtn.y, backBtn.w, backBtn.h, 10);
-        canvasCtx.fill();
-        canvasCtx.fillStyle = "white";
-        canvasCtx.font = "bold 16px Arial";
-        canvasCtx.fillText("Volver a la página anterior", backBtn.x + backBtn.w / 2, backBtn.y + backBtn.h / 2);
-
-        // Dibujar botón reiniciar
-        canvasCtx.fillStyle = "#4444ff";
-        canvasCtx.beginPath();
-        canvasCtx.roundRect(restartBtn.x, restartBtn.y, restartBtn.w, restartBtn.h, 10);
-        canvasCtx.fill();
-        canvasCtx.fillStyle = "white";
-        canvasCtx.fillText("REINICIAR", restartBtn.x + restartBtn.w / 2, restartBtn.y + restartBtn.h / 2);
-
-        canvasCtx.restore();
-        return; // Detener el resto del dibujo
-    }
 
     // BOTÓN VOLVER (Arriba)
-    canvasCtx.fillStyle = "#ff4444";
+    canvasCtx.fillStyle = "#322e51";
     canvasCtx.beginPath();
     canvasCtx.roundRect(backBtn.x, backBtn.y, backBtn.w, backBtn.h, 10);
     canvasCtx.fill();
@@ -407,10 +317,10 @@ function drawGameElements() {
     canvasCtx.font = "bold 16px Arial";
     canvasCtx.textAlign = "center";
     canvasCtx.textBaseline = "middle";
-    canvasCtx.fillText("Volver a la página anterior", backBtn.x + backBtn.w / 2, backBtn.y + backBtn.h / 2);
+    canvasCtx.fillText("Menú", backBtn.x + backBtn.w / 2, backBtn.y + backBtn.h / 2);
 
-    // BOTÓN REINICIAR (Debajo del inventario)
-    canvasCtx.fillStyle = "#4444ff";
+    // BOTÓN Reiniciar (Debajo del inventario)
+    canvasCtx.fillStyle = "#322e51";
     canvasCtx.beginPath();
     canvasCtx.roundRect(restartBtn.x, restartBtn.y, restartBtn.w, restartBtn.h, 10);
     canvasCtx.fill();
@@ -419,15 +329,15 @@ function drawGameElements() {
     canvasCtx.stroke();
 
     canvasCtx.fillStyle = "white";
-    canvasCtx.fillText("REINICIAR", restartBtn.x + restartBtn.w / 2, restartBtn.y + restartBtn.h / 2);
+    canvasCtx.fillText("Reiniciar", restartBtn.x + restartBtn.w / 2, restartBtn.y + restartBtn.h / 2);
 
     // Texto Instrucción (Abajo del botón)
     canvasCtx.fillStyle = "rgba(200, 200, 255, 0.9)";
     canvasCtx.font = "bold 20px Arial";
-    canvasCtx.fillText("Arrastra los elementos dentro de la caja a su posición correcta", canvasElement.width / 2, invBox.y - 15);
+    canvasCtx.fillText("Junta el pulgar y el índice para tomar una pieza", canvasElement.width / 2, invBox.y - 15);
 
     // Caja Inventario
-    canvasCtx.strokeStyle = "rgba(0, 255, 255, 0.3)";
+    canvasCtx.strokeStyle = "#514e6d";
     canvasCtx.strokeRect(invBox.x, invBox.y, invBox.w, invBox.h);
 
     canvasCtx.restore();
@@ -494,9 +404,6 @@ function drawGameElements() {
 
     planets.forEach(planet => {
         canvasCtx.save();
-        if (planet.isDragging) {
-            canvasCtx.shadowColor = "white"; canvasCtx.shadowBlur = 15;
-        }
         if (planetImages[planet.id] && planetImages[planet.id].complete) {
             let size = planet.r * 2.0;
             if (planet.type === "belt") {
@@ -519,36 +426,12 @@ function drawGameElements() {
         canvasCtx.save();
         canvasCtx.fillStyle = "rgba(0, 0, 0, 0.85)";
         canvasCtx.fillRect(0, 0, canvasElement.width, canvasElement.height);
-
-        canvasCtx.fillStyle = "#FFD700";
-        canvasCtx.font = "bold 50px Arial";
-        canvasCtx.textAlign = "center";
-        canvasCtx.shadowColor = "orange";
-        canvasCtx.shadowBlur = 20;
-        canvasCtx.fillText("¡CUIDADO ALIENÍGENA!", canvasElement.width / 2, canvasElement.height / 2 - 60);
-
         canvasCtx.fillStyle = "white";
-        canvasCtx.font = "24px Arial";
-        canvasCtx.shadowBlur = 0;
-        canvasCtx.fillText("Has armado el Sistema Solar", canvasElement.width / 2, canvasElement.height / 2);
-
-        canvasCtx.fillStyle = "#aaa";
-        canvasCtx.font = "italic 20px Arial";
-        canvasCtx.fillText("Haz clic en cualquier parte para volver", canvasElement.width / 2, canvasElement.height / 2 + 40);
-
-        if (rocketImg.complete) {
-            if (Math.abs(rocketAngle) < 0.01) {
-                rocketAngle = Math.atan2(0 - canvasElement.height, canvasElement.width - 0);
-            }
-            const speed = 30;
-            rocketX += Math.cos(rocketAngle) * speed;
-            rocketY += Math.sin(rocketAngle) * speed;
-            canvasCtx.save();
-            canvasCtx.translate(rocketX, rocketY);
-            canvasCtx.rotate(rocketAngle + Math.PI / 4);
-            canvasCtx.drawImage(rocketImg, -50, -50, 100, 100);
-            canvasCtx.restore();
-        }
+        canvasCtx.textAlign = "center";
+        canvasCtx.font = "bold 36px Arial";
+        canvasCtx.fillText("Sistema solar completo", canvasElement.width / 2, canvasElement.height / 2, canvasElement.width - 40);
+        canvasCtx.font = "20px Arial";
+        canvasCtx.fillText("Haz clic para ver el tablero", canvasElement.width / 2, canvasElement.height / 2 + 42, canvasElement.width - 40);
         canvasCtx.restore();
     }
 }
@@ -606,16 +489,18 @@ canvasElement.addEventListener('touchstart', (e) => {
     }
 }, { passive: false });
 
-// --- INICIALIZACIÓN IA ---
-// --- INICIALIZACIÓN ---
+function showCameraError(message) {
+    const notice = document.getElementById('camera-error');
+    notice.querySelector('p').textContent = message;
+    notice.classList.add('open');
+    statusText.hidden = true;
+}
+
 if (IS_MOBILE) {
-    // Si estamos en móvil, NO iniciamos la cámara para ahorrar recursos
-    // y mostramos directamente la pantalla de aviso.
-    // Llamamos a drawGameElements una vez para pintar el aviso.
-    // (Y nos aseguramos de que se repinte si cambia el tamaño)
-    drawGameElements();
+    showCameraError('El modo cámara requiere una computadora.');
+} else if (!window.Hands || !window.Camera || !navigator.mediaDevices) {
+    showCameraError('No se pudo iniciar la cámara. Revisa la conexión y abre el juego mediante HTTPS.');
 } else {
-    // Inicialización IA (Solo PC)
     const hands = new Hands({
         locateFile: (file) => {
             return `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`;
@@ -639,5 +524,7 @@ if (IS_MOBILE) {
         height: 480
     });
 
-    camera.start();
+    camera.start().catch(() => {
+        showCameraError('Comprueba que la cámara esté disponible y que el navegador tenga permiso para usarla.');
+    });
 }

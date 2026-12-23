@@ -2,9 +2,11 @@
 
 Ordena los ocho planetas según su distancia al Sol y coloca el cinturón de asteroides entre Marte y Júpiter. Puedes arrastrar las piezas con el ratón o con el dedo.
 
-En el modo cámara, MediaPipe Hands detecta la posición de la mano. El modo VR utiliza la orientación del teléfono para apuntar y una pinza con los dedos para sujetar cada pieza.
+En el modo cámara, MediaPipe Hands detecta la posición de la mano.
 
 [Abrir el juego](https://cyberpenguin777.github.io/sistema-solar-interactivo/)
+
+![Menú de modos de juego](capturas/menu.png)
 
 [![Tablero del modo táctil para ordenar los planetas](capturas/vista.png)](https://cyberpenguin777.github.io/sistema-solar-interactivo/)
 
