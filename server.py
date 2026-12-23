@@ -1,19 +1,18 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 import uvicorn
 import os
 
 app = FastAPI()
 
 # Servir archivos estáticos (JS, CSS, Imágenes)
-# Servir archivos estáticos (JS, CSS, Imágenes)
 app.mount("/static", StaticFiles(directory="."), name="static")
 app.mount("/Assets", StaticFiles(directory="Assets"), name="assets")
 
 @app.get("/")
 async def read_index():
-    return FileResponse('index.html')
+    return RedirectResponse("/static/index.html")
 
 @app.get("/game_logic.js")
 async def read_js():

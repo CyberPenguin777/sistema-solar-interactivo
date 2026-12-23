@@ -1,146 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manual de usuario</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cómo jugar al sistema solar interactivo</title>
     <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-            color: white;
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        .container {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            padding: 40px;
-            border-radius: 15px;
-            max-width: 800px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-        }
-
-        h1 {
-            color: #a4dded;
-            text-align: center;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 10px;
-        }
-
-        h2 {
-            color: #d1b3ff;
-            margin-top: 30px;
-        }
-
-        p {
-            line-height: 1.6;
-            color: #ddd;
-        }
-
-        ul {
-            line-height: 1.6;
-            color: #ddd;
-        }
-
-        li {
-            margin-bottom: 10px;
-        }
-
-        .highlight {
-            color: #4ade80;
-            font-weight: bold;
-        }
-
-        .highlight-cam {
-            color: #f472b6;
-            font-weight: bold;
-        }
-
-        .back-btn {
-            display: block;
-            margin: 40px auto 0;
-            padding: 12px 40px;
-            background: #302b63;
-            color: white;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 25px;
-            cursor: pointer;
-            transition: 0.3s;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .back-btn:hover {
-            background: #4b4585;
-            transform: scale(1.05);
-        }
+        body {background: #0f0c29; color: white; font: 17px/1.65 system-ui, sans-serif; max-width: 740px; margin: auto; padding: 32px 6vw}
+        h1, h2 {line-height: 1.2; text-wrap: balance}
+        h1 {font-size: clamp(2rem, 5vw, 2.8rem)}
+        h2 {font-size: 1.35rem; margin: 1.7em 0 .4em}
+        a {color: #c4b5fd; text-underline-offset: 4px}
+        a:hover, a:focus-visible {color: white}
+        p {margin: .6em 0}
+        footer {border-top: 1px solid #514d75; padding-top: 18px; margin-top: 32px; font-size: .9rem}
+        footer a {display:inline-block; padding: 8px 12px 8px 0}
+        @media print {body, a {color: black; background: white} nav, footer {display: none}}
     </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-
 <body>
-
-    <div class="container">
-        <button class="back-btn" onclick="location.href='index.html'">Volver al Inicio</button>
-
-        <h1>Manual de usuario</h1>
-
-        <p>Bienvenido al Sistema Solar interactivo. El objetivo del juego es arrastrar cada planeta desde el inventario
-            superior hasta su órbita correcta alrededor del Sol.</p>
-
-        <h2>Modo táctil (móvil/PC)</h2>
-        <p>Este modo es ideal para pantallas táctiles o uso con ratón.</p>
-        <ul>
-            <li><strong>Seleccionar:</strong> Toca o haz clic en un planeta de la caja superior.</li>
-            <li><strong>Arrastrar:</strong> Mantén presionado y desliza el planeta hacia su órbita correspondiente.</li>
-            <li><strong>Soltar:</strong> Libera el planeta sobre la órbita correcta (línea punteada). Si es correcto, el
-                planeta se bloqueará en su lugar.</li>
-        </ul>
-
-        <h2>Modo cámara (solo PC)</h2>
-        <p>Este modo utiliza Inteligencia Artificial para detectar tus manos a través de la webcam.</p>
-        <ul>
-            <li><strong>Mano detectada:</strong> verás un cursor en pantalla que sigue la punta de tu dedo índice.</li>
-            <li><strong>Agarre (pinza):</strong> Junta tus dedos <strong>índice y pulgar</strong> (haciendo una pinza)
-                sobre un planeta para agarrarlo.</li>
-            <li><strong>Arrastrar:</strong> Mueve tu mano mientras mantienes la pinza cerrada.</li>
-            <li><strong>Soltar:</strong> Separa tus dedos para soltar el planeta en su lugar.</li>
-        </ul>
-        <p><em>Nota: Asegúrate de estar en un lugar con buena iluminación, que no haya una fuente de luz justo detrás de
-                tí y dar los permisos de la cámara al abrir la página.</em></p>
-        <p>Aquí puedes ver un video con ejemplos de uso: <a href="https://youtu.be/0_52_1_1_1_1">Clic aquí</a></p>
-
-    </div>
-
-    <footer style="margin-top: auto; padding: 20px; text-align: center; width: 100%; pointer-events: none;">
-        <div style="pointer-events: auto;">
-            <p style="margin: 0; font-size: 1rem; color: rgba(255,255,255,0.7);">Pedro Cauich &copy;</p>
-            <div style="margin-top: 10px; font-size: 1.5rem;">
-                <a href="https://www.instagram.com/pedro_cauichpat/" target="_blank"
-                    style="color: white; margin: 0 10px; transition: color 0.3s;"
-                    onmouseover="this.style.color='#E1306C'" onmouseout="this.style.color='white'"><i
-                        class="fab fa-instagram"></i></a>
-                <a href="https://www.tiktok.com/@pedro_cauich" target="_blank"
-                    style="color: white; margin: 0 10px; transition: color 0.3s;"
-                    onmouseover="this.style.color='#00f2ea'" onmouseout="this.style.color='white'"><i
-                        class="fab fa-tiktok"></i></a>
-                <a href="https://github.com/20pedro01/" target="_blank"
-                    style="color: white; margin: 0 10px; transition: color 0.3s;"
-                    onmouseover="this.style.color='#6e5494'" onmouseout="this.style.color='white'"><i
-                        class="fab fa-github"></i></a>
-            </div>
-        </div>
-    </footer>
-
+<nav><a href="index.html">Volver al menú</a></nav>
+<main>
+    <h1>Cómo completar el sistema solar</h1>
+    <p>Coloca las diez piezas del panel superior en los espacios marcados del tablero. Cuando una pieza encaja, queda fija. Si regresa al panel, vuelve a intentarlo y suéltala más cerca del centro del espacio.</p>
+    <p>Empieza por el Sol. Desde el planeta más cercano al más lejano, el orden es Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno. El cinturón de asteroides ocupa la franja entre Marte y Júpiter.</p>
+    <h2><a href="drag.html">Modo táctil</a></h2>
+    <p>Mantén el dedo sobre una pieza y arrástrala hasta su lugar. Levanta el dedo para soltarla. Si usas ratón, mantén pulsado el botón izquierdo durante el recorrido.</p>
+    <p>El botón de la esquina superior derecha reinicia la partida. El de la izquierda te devuelve al menú.</p>
+    <h2><a href="camera.html">Modo cámara</a></h2>
+    <p>Este modo funciona mejor en una computadora. Permite el acceso a la cámara y coloca la mano frente a ella. Mueve el índice hasta que el cursor quede sobre la pieza.</p>
+    <p>Junta las puntas del pulgar y el índice. Mantén los dedos juntos mientras mueves la mano y sepáralos para soltar la pieza.</p>
+    <h2><a href="vr.html">Modo VR</a></h2>
+    <p>En un teléfono compatible, gira el dispositivo para situar la mira sobre una pieza. Mantén la mano a la vista de la cámara trasera. Junta el pulgar y el índice para sujetar la pieza.</p>
+    <p>En este modo, la pieza sigue la mira. Gira el teléfono hasta apuntar al espacio correspondiente y separa los dedos. La imagen doble está pensada para un visor.</p>
+    <h2>Si la mano no aparece</h2>
+    <p>Ilumina la mano de frente y comprueba el permiso de cámara en el navegador. Si abriste el juego desde un enlace, usa la <a href="https://cyberpenguin777.github.io/sistema-solar-interactivo/">versión con HTTPS</a>. El modo táctil funciona sin cámara.</p>
+</main>
+<footer>Pedro Cauich ©<br>
+    <a href="https://www.instagram.com/pedro_cauichpat/">Instagram</a>
+    <a href="https://www.tiktok.com/@pedro_cauich">TikTok</a>
+    <a href="https://github.com/CyberPenguin777">GitHub</a>
+</footer>
 </body>
-
 </html>
